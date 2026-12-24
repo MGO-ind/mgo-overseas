@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Request a base oil quote | MGO Overseas</title>
-    <meta name="description" content="Request a price for Group I, II, III or naphthenic base oil from MGO Overseas in San Antonio, Texas. Call (956) 435-1972.">
+    <title>Request a quote | MGO Overseas</title>
+    <meta name="description" content="Request a price for base oil, additives or paraffin wax from MGO Overseas in San Antonio, Texas. Call (956) 435-1972.">
     <link rel="canonical" href="https://www.mgo-overseas.com/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MGO Overseas">
-    <meta property="og:title" content="Request a base oil quote | MGO Overseas">
-    <meta property="og:description" content="Request a price for Group I, II, III or naphthenic base oil from MGO Overseas in San Antonio, Texas. Call (956) 435-1972.">
+    <meta property="og:title" content="Request a quote | MGO Overseas">
+    <meta property="og:description" content="Request a price for base oil, additives or paraffin wax from MGO Overseas in San Antonio, Texas. Call (956) 435-1972.">
     <meta property="og:url" content="https://www.mgo-overseas.com/contact.html">
     <meta property="og:image" content="https://www.mgo-overseas.com/assets/img/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#4a6690">
+    <meta name="theme-color" content="#12324d">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/assets/fonts/Poppins-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css">
@@ -24,11 +24,13 @@
     <header class="site-header">
       <div class="container">
         <a class="brand-link" href="/"><img src="/assets/img/logo-white.png" width="505" height="188" alt="MGO Overseas home"></a>
+        <a class="header-call" href="tel:+19564351972" aria-label="Call MGO Overseas at (956) 435-1972">(956) 435-1972</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="/product.html">Products</a></li>
-            <li><a href="/index.html#logistics">Logistics</a></li>
+            <li><a href="/product.html">Base oils</a></li>
+            <li><a href="/product.html#additives">Additives</a></li>
+            <li><a href="/#logistics">Logistics</a></li>
             <li><a href="/about.html">About</a></li>
             <li><a class="btn btn-light" href="/contact.html" aria-current="page">Request a quote</a></li>
           </ul>
@@ -39,32 +41,27 @@
       <section class="page-hero">
         <div class="container">
           <h1>Request a quote</h1>
-          <p>Call us with these details and we will come back with price and availability.</p>
+          <p>Fill in what you know. The page writes the request for you to copy into an email or read to us on the phone.</p>
         </div>
       </section>
-      <section class="section">
-        <div class="container grid grid-2">
-          <div>
-            <h2>What we need to quote</h2>
-            <ol class="quote-list">
-              <li>Grade and base oil group, for example Group II 220 N</li>
-              <li>Volume, in gallons, metric tons or truckloads</li>
-              <li>Delivery point and Incoterm, for example FCA Texas</li>
-              <li>Date you need the product</li>
-              <li>Company name and country</li>
-              <li>Documents you need: data sheet, SDS or certificate of analysis</li>
-            </ol>
-            <p class="note">Sales outside the United States are subject to US export control and sanctions laws.</p>
-          </div>
+      <section class="section paper">
+        <div class="container grid grid-2 quote-grid">
+          <form id="quote" class="quote-form" novalidate>
+            <div class="field"><label for="q-grade">Product</label><select id="q-grade"><option>Group II 70 N</option><option>Group II 100 / 120 N</option><option>Group II 220 N</option><option>Group II 600 N</option><option>Group II 60 N</option><option>Group II 80 N</option><option>Group I SN 100</option><option>Group I SN 250</option><option>Group I SN 600</option><option>Group III 3 cSt</option><option>Group III 4 cSt</option><option>Group III 6 cSt</option><option>Pale oil 40</option><option>Pale oil 60</option><option>Pale oil 100</option><option>Pale oil 2000</option><option>MGOC106</option><option>MGOC107</option><option>MGOC202</option><option>MGOPGO4</option><option>FR 58-60</option></select></div>
+            <div class="field"><label for="q-vol">Volume</label><input id="q-vol" autocomplete="off" placeholder="For example, 2 truckloads"></div>
+            <div class="field"><label for="q-dest">Delivery country and Incoterm</label><input id="q-dest" autocomplete="off" placeholder="For example, Colombia, FCA Texas"></div>
+            <div class="field"><label for="q-date">Needed by</label><input id="q-date" type="date"></div>
+            <div class="field"><label for="q-co">Company</label><input id="q-co" autocomplete="organization"></div>
+            <div class="field"><label for="q-docs">Documents</label><select id="q-docs"><option>Data sheet and SDS</option><option>Data sheet, SDS and certificate of analysis</option><option>SDS only</option></select></div>
+          </form>
           <div class="contact-card">
-            <h2>Talk to sales</h2>
+            <h2>Your request</h2>
+            <pre id="q-out" aria-live="polite"></pre>
+            <button class="btn btn-primary" type="button" id="q-copy">Copy request</button>
             <p class="phone"><a href="tel:+19564351972">(956) 435-1972</a></p>
-            <!-- TODO: add the sales email address here once the company mailbox exists. -->
-            <address>
-              MGO Overseas LLC<br>
-              18911 Hardy Oak Blvd., Suite 259<br>
-              San Antonio, TX 78258
-            </address>
+            <!-- TODO: add the sales email (and WhatsApp, if used) once confirmed. -->
+            <address>MGO Overseas LLC<br>18911 Hardy Oak Blvd., Suite 259<br>San Antonio, TX 78258</address>
+            <p class="note">This page sends nothing. Sales outside the United States are subject to US export control and sanctions laws.</p>
           </div>
         </div>
       </section>
@@ -74,34 +71,31 @@
         <div class="footer-grid">
           <div>
             <img src="/assets/img/logo-white.png" width="505" height="188" alt="MGO Overseas">
-            <address>
-              MGO Overseas LLC<br>
-              18911 Hardy Oak Blvd., Suite 259<br>
-              San Antonio, TX 78258<br>
-              <a href="tel:+19564351972">(956) 435-1972</a>
-            </address>
+            <address>MGO Overseas LLC<br>18911 Hardy Oak Blvd., Suite 259<br>San Antonio, TX 78258<br><a href="tel:+19564351972">(956) 435-1972</a></address>
+          </div>
+          <div>
+            <h2>Products</h2>
+            <ul>
+              <li><a href="/product.html#group-i">Group I</a></li>
+              <li><a href="/product.html#group-ii">Group II</a></li>
+              <li><a href="/product.html#group-iii">Group III</a></li>
+              <li><a href="/product.html#naphthenic">Naphthenic</a></li>
+              <li><a href="/product.html#additives">Additives and wax</a></li>
+            </ul>
           </div>
           <div>
             <h2>Company</h2>
             <ul>
-              <li><a href="/product.html">Products</a></li>
-              <li><a href="/index.html#logistics">Logistics</a></li>
               <li><a href="/about.html">About</a></li>
               <li><a href="/contact.html">Request a quote</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Legal</h2>
-            <ul>
               <li><a href="/privacy.html">Privacy notice</a></li>
               <li><a href="/accessibility.html">Accessibility</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>&copy; <span data-year>2026</span> MGO Overseas LLC. All rights reserved.</p>
-          <p>Sales are subject to US export control and sanctions laws.</p>
-          <p>MGO Overseas does not change bank or payment details by email. Call us at (956) 435-1972 to confirm any payment request.</p>
+          <p>&copy; <span data-year>2026</span> MGO Overseas LLC. All rights reserved. Sales are subject to US export control and sanctions laws.</p>
+          <p>MGO Overseas does not change bank or payment details by email. Call (956) 435-1972 to confirm any payment request.</p>
         </div>
       </div>
     </footer>
